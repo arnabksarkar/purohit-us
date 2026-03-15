@@ -626,8 +626,85 @@
   }
 
   /* ===== RESPONSIVE ===== */
+  /* ===== MOBILE HAMBURGER ===== */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    z-index: 110;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--charcoal);
+    border-radius: 2px;
+    transition: all 0.3s;
+    transform-origin: center;
+  }
+  .nav-hamburger.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .nav-hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-hamburger.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 99;
+    background: rgba(253, 248, 241, 0.98);
+    backdrop-filter: blur(12px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .mobile-menu.open {
+    display: flex;
+    opacity: 1;
+  }
+  .mobile-menu a {
+    display: block;
+    text-decoration: none;
+    color: var(--brown);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding: 1rem 2rem;
+    transition: color 0.3s;
+    text-align: center;
+  }
+  .mobile-menu a:hover { color: var(--saffron); }
+  .mobile-menu .mobile-cta {
+    margin-top: 1.5rem;
+    background: linear-gradient(135deg, var(--saffron), var(--deep-saffron));
+    color: var(--white);
+    padding: 0.85rem 2.5rem;
+    border-radius: 4px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+  }
+
   @media (max-width: 768px) {
     .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
     .form-row { grid-template-columns: 1fr; }
     .booking-container { padding: 2rem 1.5rem; }
     .price-card.featured { transform: scale(1); }
@@ -647,7 +724,19 @@
     <li><a href="#testimonials">Testimonials</a></li>
     <li><a href="#booking">Book Now</a></li>
   </ul>
+  <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<!-- MOBILE MENU OVERLAY -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#pujas" onclick="closeMenu()">Pujas</a>
+  <a href="#events" onclick="closeMenu()">Life Events</a>
+  <a href="#pricing" onclick="closeMenu()">Pricing</a>
+  <a href="#testimonials" onclick="closeMenu()">Testimonials</a>
+  <a href="#booking" onclick="closeMenu()" class="mobile-cta">Book Now</a>
+</div>
 
 <!-- HERO -->
 <section class="hero">
@@ -827,11 +916,11 @@
   <p class="section-subtitle">Trusted by Bengali families across the United States</p>
   <div class="divider"><span>🙏</span></div>
 
-  <div class="testimonials-grid">
+ <div class="testimonials-grid">
     <div class="testimonial">
       <p>"Our Satya Narayan puja at home was perfect. We could not find a better purohit than Ratanda, felt like we are at back at home in West Bengal"</p>
       <div class="testimonial-author">— Arnab K & Antara B.</div>
-      <div class="testimonial-location">Houston, TX</div>
+      <div class="testimonial-location">Riverton, UT</div>
     </div>
   </div>
 </section>
@@ -908,6 +997,19 @@
   </p>
   <p style="margin-top: 1.5rem; font-size: 0.7rem; opacity: 0.5;">© 2026 Purohit.Us — All rights reserved</p>
 </footer>
+
+<script>
+function toggleMenu() {
+  document.querySelector('.nav-hamburger').classList.toggle('active');
+  document.getElementById('mobileMenu').classList.toggle('open');
+  document.body.style.overflow = document.getElementById('mobileMenu').classList.contains('open') ? 'hidden' : '';
+}
+function closeMenu() {
+  document.querySelector('.nav-hamburger').classList.remove('active');
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.body.style.overflow = '';
+}
+</script>
 
 </body>
 </html>
