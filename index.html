@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bengali Purohit Services | Puja & Rituals Across the USA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #A8322D;
+    --deep-saffron: #8B2520;
+    --vermillion: #7B1818;
+    --gold: #C49A3C;
+    --gold-light: #DFC07A;
+    --cream: #FDF8F1;
+    --cream-dark: #F0E8DA;
+    --charcoal: #2A1F1A;
+    --brown: #5A3E2E;
+    --brown-light: #8A7060;
+    --white: #FFFFFF;
+    --border-ornate: #C49A3C;
+    --shadow-warm: rgba(168, 50, 45, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ===== ORNAMENTAL PATTERNS ===== */
+  .ornament {
+    text-align: center;
+    font-size: 1.5rem;
+    color: var(--gold);
+    letter-spacing: 0.5rem;
+    margin: 1rem 0;
+    opacity: 0.7;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem auto;
+    max-width: 400px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .divider span { color: var(--gold); font-size: 1.2rem; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(168, 50, 45, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 50%, rgba(212, 168, 67, 0.08) 0%, transparent 50%),
+      linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 100%);
+    padding: 2rem;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--vermillion), var(--saffron), var(--gold), var(--saffron), var(--vermillion));
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+  .hero-sanskrit {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--brown-light);
+    letter-spacing: 0.3rem;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    animation: fadeDown 1s ease-out;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+    animation: fadeUp 1s ease-out 0.2s both;
+  }
+  .hero h1 .accent { color: var(--saffron); }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--brown-light);
+    margin-bottom: 2rem;
+    animation: fadeUp 1s ease-out 0.4s both;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 1s ease-out 0.6s both;
+  }
+  .badge {
+    background: var(--white);
+    border: 1px solid var(--gold-light);
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05rem;
+    color: var(--brown);
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--saffron), var(--deep-saffron));
+    color: var(--white);
+    padding: 1rem 3rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(168, 50, 45, 0.3);
+    animation: fadeUp 1s ease-out 0.8s both;
+  }
+  .hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 30px rgba(168, 50, 45, 0.4);
+  }
+
+  .hero-note {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--brown-light);
+    animation: fadeUp 1s ease-out 1s both;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255, 249, 240, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gold-light);
+    padding: 0.75rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--charcoal);
+  }
+  .nav-logo .dot { color: var(--saffron); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--brown);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05rem;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--saffron); }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 5rem 2rem; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    text-align: center;
+    margin-bottom: 0.5rem;
+    color: var(--charcoal);
+  }
+  .section-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    text-align: center;
+    color: var(--brown-light);
+    margin-bottom: 3rem;
+    font-style: italic;
+  }
+
+  /* ===== PUJA SERVICES GRID ===== */
+  #pujas { background: var(--white); }
+  .puja-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .puja-card {
+    background: var(--cream);
+    border: 1px solid var(--gold-light);
+    border-radius: 8px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .puja-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--saffron), var(--gold));
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+  .puja-card:hover::before { transform: scaleX(1); }
+  .puja-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px var(--shadow-warm);
+  }
+
+  .puja-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .puja-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+    color: var(--charcoal);
+  }
+  .puja-card .bengali {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--brown-light);
+    font-style: italic;
+    margin-bottom: 1rem;
+  }
+  .puja-card p {
+    font-size: 0.95rem;
+    color: var(--brown);
+    line-height: 1.7;
+  }
+
+  /* ===== LIFE EVENTS ===== */
+  #events { background: var(--cream); }
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .event-card {
+    background: var(--white);
+    border: 1px solid var(--gold-light);
+    border-radius: 8px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .event-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px var(--shadow-warm);
+  }
+  .event-icon { font-size: 2.2rem; margin-bottom: 0.75rem; }
+  .event-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--charcoal);
+  }
+  .event-card p {
+    font-size: 0.85rem;
+    color: var(--brown-light);
+    line-height: 1.6;
+  }
+
+  /* ===== HOW IT WORKS ===== */
+  #how-it-works { background: var(--white); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .step {
+    text-align: center;
+    padding: 1.5rem;
+    position: relative;
+  }
+  .step-num {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--saffron), var(--gold));
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 auto 1.25rem;
+  }
+  .step h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+    color: var(--charcoal);
+  }
+  .step p {
+    font-size: 0.9rem;
+    color: var(--brown-light);
+    line-height: 1.7;
+  }
+
+  /* ===== PRICING ===== */
+  #pricing { background: var(--cream); }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .price-card {
+    background: var(--white);
+    border: 1px solid var(--gold-light);
+    border-radius: 8px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .price-card.featured {
+    border-color: var(--saffron);
+    box-shadow: 0 8px 40px var(--shadow-warm);
+    transform: scale(1.03);
+  }
+  .price-card.featured::after {
+    content: 'MOST POPULAR';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--saffron);
+    color: var(--white);
+    padding: 0.25rem 1rem;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1rem;
+  }
+  .price-category {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15rem;
+    color: var(--saffron);
+    margin-bottom: 0.5rem;
+  }
+  .price-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: var(--charcoal);
+  }
+  .price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 0.25rem;
+  }
+  .price-amount span {
+    font-size: 1rem;
+    color: var(--brown-light);
+    font-weight: 400;
+  }
+  .price-note {
+    font-size: 0.8rem;
+    color: var(--brown-light);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .price-features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 2rem;
+  }
+  .price-features li {
+    padding: 0.4rem 0;
+    font-size: 0.9rem;
+    color: var(--brown);
+    padding-left: 1.5rem;
+    position: relative;
+  }
+  .price-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--saffron);
+    font-weight: 700;
+  }
+  .price-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 0.85rem;
+    border: 2px solid var(--saffron);
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.05rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: transparent;
+    color: var(--saffron);
+    text-decoration: none;
+  }
+  .price-btn:hover, .price-card.featured .price-btn {
+    background: var(--saffron);
+    color: var(--white);
+  }
+  .price-card.featured .price-btn:hover {
+    background: var(--deep-saffron);
+    border-color: var(--deep-saffron);
+  }
+
+  .travel-notice {
+    text-align: center;
+    max-width: 700px;
+    margin: 3rem auto 0;
+    padding: 1.5rem 2rem;
+    background: var(--white);
+    border: 1px dashed var(--gold);
+    border-radius: 8px;
+  }
+  .travel-notice h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--charcoal);
+    margin-bottom: 0.5rem;
+  }
+  .travel-notice p {
+    font-size: 0.9rem;
+    color: var(--brown-light);
+    line-height: 1.7;
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  #testimonials { background: var(--white); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .testimonial {
+    padding: 2rem;
+    background: var(--cream);
+    border-radius: 8px;
+    border-left: 3px solid var(--gold);
+  }
+  .testimonial p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--brown);
+    margin-bottom: 1rem;
+  }
+  .testimonial-author {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--charcoal);
+  }
+  .testimonial-location {
+    font-size: 0.8rem;
+    color: var(--brown-light);
+  }
+
+  /* ===== CONTACT / BOOKING ===== */
+  #booking {
+    background:
+      radial-gradient(ellipse at 30% 50%, rgba(168, 50, 45, 0.05) 0%, transparent 50%),
+      var(--cream);
+  }
+  .booking-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--white);
+    border: 1px solid var(--gold-light);
+    border-radius: 8px;
+    padding: 3rem;
+    box-shadow: 0 10px 40px var(--shadow-warm);
+  }
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+  .form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+    color: var(--brown);
+    margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--cream-dark);
+    border-radius: 4px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    color: var(--charcoal);
+    background: var(--cream);
+    transition: border 0.3s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--saffron);
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--saffron), var(--deep-saffron));
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(168, 50, 45, 0.3);
+    margin-top: 0.5rem;
+  }
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 30px rgba(168, 50, 45, 0.4);
+  }
+  .payment-icons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    opacity: 0.6;
+    font-size: 0.8rem;
+    color: var(--brown-light);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--charcoal);
+    color: var(--cream-dark);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  .footer-logo .dot { color: var(--gold); }
+  footer p {
+    font-size: 0.85rem;
+    color: var(--brown-light);
+    margin-bottom: 0.5rem;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .booking-container { padding: 2rem 1.5rem; }
+    .price-card.featured { transform: scale(1); }
+    section { padding: 3.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Purohit<span class="dot">.</span>US</div>
+  <ul class="nav-links">
+    <li><a href="#pujas">Pujas</a></li>
+    <li><a href="#events">Life Events</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#booking">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-sanskrit">ॐ সর্বমঙ্গল মঙ্গল্যে</div>
+    <h1>Bengali <span class="accent">Purohit</span> Services<br>Across America</h1>
+    <p class="hero-tagline">Authentic Puja & Sacred Rituals — Performed with Devotion, Anywhere in the USA</p>
+    <div class="hero-badges">
+      <span class="badge">🪷 Durga Puja</span>
+      <span class="badge">🪔 Lakshmi Puja</span>
+      <span class="badge">📿 Saraswati Puja</span>
+      <span class="badge">💒 Weddings</span>
+      <span class="badge">🇺🇸 All 50 States</span>
+    </div>
+    <a href="#booking" class="hero-cta">Book a Puja</a>
+    <p class="hero-note">Service fee + flight/travel — that's all. No hidden charges.</p>
+  </div>
+</section>
+
+<!-- PUJAS -->
+<section id="pujas">
+  <h2 class="section-title">Sacred Puja Services</h2>
+  <p class="section-subtitle">Traditional Bengali rituals performed with authentic mantras and proper vidhi</p>
+  <div class="divider"><span>🪷</span></div>
+
+  <div class="puja-grid">
+    <div class="puja-card">
+      <span class="puja-icon">🦁</span>
+      <h3>Durga Puja</h3>
+      <div class="bengali">দুর্গা পূজা</div>
+      <p>Complete Shashthi to Dashami puja or customized single-day worship. Includes Sandhi Puja, Kumari Puja, and Sindur Khela arrangements with full mantra-path.</p>
+    </div>
+    <div class="puja-card">
+      <span class="puja-icon">🪷</span>
+      <h3>Lakshmi Puja</h3>
+      <div class="bengali">লক্ষ্মী পূজা</div>
+      <p>Kojagori Lakshmi Puja with Alpona guidance, Ghot-sthapana, and Lakshmi Panchali recital. Invite wealth and prosperity into your home with proper vidhan.</p>
+    </div>
+    <div class="puja-card">
+      <span class="puja-icon">📚</span>
+      <h3>Saraswati Puja</h3>
+      <div class="bengali">সরস্বতী পূজা</div>
+      <p>Vasant Panchami Saraswati Puja with Pushpanjali, Haate Khori ceremony for children, and proper Anjali arrangements. Seek blessings for knowledge and wisdom.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LIFE EVENTS -->
+<section id="events">
+  <h2 class="section-title">Life Event Rituals</h2>
+  <p class="section-subtitle">From the first breath to the final journey — we guide every sacred passage</p>
+  <div class="divider"><span>🪔</span></div>
+
+  <div class="events-grid">
+    <div class="event-card">
+      <div class="event-icon">👶</div>
+      <h3>Annaprashana</h3>
+      <p>Rice ceremony & naming (Naamkaran) for your newborn with full Vedic rites.</p>
+    </div>
+    <div class="event-card">
+      <div class="event-icon">📖</div>
+      <h3>Upanayana</h3>
+      <p>Sacred thread ceremony marking the spiritual journey of knowledge.</p>
+    </div>
+    <div class="event-card">
+      <div class="event-icon">💒</div>
+      <h3>Bengali Wedding</h3>
+      <p>Complete Ashirbad to Bou-Bhat. Shubho Drishti, Mala Badol, Saat Paak, and Sindur Daan.</p>
+    </div>
+    <div class="event-card">
+      <div class="event-icon">🏠</div>
+      <h3>Griha Pravesh</h3>
+      <p>Housewarming puja to bless your new home with Vastu Shanti and prosperity.</p>
+    </div>
+    <div class="event-card">
+      <div class="event-icon">🙏</div>
+      <h3>Shraddha & Tarpan</h3>
+      <p>Last rites, Shraddha ceremony, Pindadaan, and yearly Tarpan with dignity.</p>
+    </div>
+    <div class="event-card">
+      <div class="event-icon">🪔</div>
+      <h3>Satyanarayan Puja</h3>
+      <p>Auspicious puja for household well-being, often done on Purnima or special occasions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <h2 class="section-title">How It Works</h2>
+  <p class="section-subtitle">Simple, transparent, and hassle-free</p>
+  <div class="divider"><span>✦</span></div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Choose Your Puja</h3>
+      <p>Select a puja or life event. Tell us your city, preferred date, and any specific requests.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Get a Quote</h3>
+      <p>Receive a transparent quote: service fee + estimated travel cost to your city. No hidden charges.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Confirm & Pay</h3>
+      <p>Pay securely online via Stripe. A confirmation with puja-samagri list is sent immediately.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>Puja at Your Home</h3>
+      <p>The Purohit flies to your city, performs the puja with full devotion, and blesses your family.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <h2 class="section-title">Transparent Pricing</h2>
+  <p class="section-subtitle">Service fee only — travel booked separately at actual cost</p>
+  <div class="divider"><span>🪙</span></div>
+
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-category">Puja</div>
+      <h3>Annual Pujas</h3>
+      <div class="price-amount">$251 <span>/ puja</span></div>
+      <p class="price-note">Durga, Lakshmi, Saraswati, Kali Puja</p>
+      <ul class="price-features">
+        <li>Full Mantra recital & Pushpanjali</li>
+        <li>Puja-samagri checklist provided</li>
+        <li>2-3 hour ceremony</li>
+        <li>Post-puja Prasad distribution guidance</li>
+      </ul>
+      <a href="#booking" class="price-btn">Book Now</a>
+    </div>
+
+    <div class="price-card featured">
+      <div class="price-category">Life Event</div>
+      <h3>Bengali Wedding</h3>
+      <div class="price-amount">$1,001 <span>starting</span></div>
+      <p class="price-note">Full multi-day ceremony available</p>
+      <ul class="price-features">
+        <li>Ashirbad through Bou-Bhat</li>
+        <li>Pre-wedding consultation call</li>
+        <li>Customizable ceremony flow</li>
+        <li>English explanations for guests</li>
+      </ul>
+      <a href="#booking" class="price-btn">Book Now</a>
+    </div>
+
+    <div class="price-card">
+      <div class="price-category">Ritual</div>
+      <h3>Other Ceremonies</h3>
+      <div class="price-amount">$151 <span>starting</span></div>
+      <p class="price-note">Annaprashana, Shraddha, Griha Pravesh</p>
+      <ul class="price-features">
+        <li>Complete Vedic rites</li>
+        <li>Phone consultation included</li>
+        <li>1-2 hour ceremony</li>
+        <li>Custom requests welcome</li>
+      </ul>
+      <a href="#booking" class="price-btn">Book Now</a>
+    </div>
+  </div>
+
+  <div class="travel-notice">
+    <h4>✈️ Travel is Transparent</h4>
+    <p>The Purohit is based in the USA. Round-trip flight and local travel to your city are booked at actual cost, shared with you upfront. If you're within driving distance, travel costs are even lower. No markups, ever.</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <h2 class="section-title">From Our Community</h2>
+  <p class="section-subtitle">Trusted by Bengali families across the United States</p>
+  <div class="divider"><span>🙏</span></div>
+
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <p>"We couldn't find a Bengali Purohit in Texas for years. The entire Durga Puja at our home felt like being back in Kolkata. Truly authentic."</p>
+      <div class="testimonial-author">— Rina & Subir D.</div>
+      <div class="testimonial-location">Houston, TX</div>
+    </div>
+    <div class="testimonial">
+      <p>"Our daughter's wedding was perfect. Every ritual explained in English for our non-Bengali guests, but performed in proper Sanskrit and Bengali."</p>
+      <div class="testimonial-author">— Arijit M.</div>
+      <div class="testimonial-location">San Jose, CA</div>
+    </div>
+    <div class="testimonial">
+      <p>"When my father passed, we needed last rites performed within days. The Purohit flew in the next morning. That meant the world to our family."</p>
+      <div class="testimonial-author">— Suman G.</div>
+      <div class="testimonial-location">Chicago, IL</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING FORM -->
+<section id="booking">
+  <h2 class="section-title">Book a Puja</h2>
+  <p class="section-subtitle">Fill in the details and we'll send you a quote within 24 hours</p>
+  <div class="divider"><span>📿</span></div>
+
+  <div class="booking-container">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Full name" />
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="tel" placeholder="(555) 000-0000" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="you@email.com" />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Service Needed</label>
+        <select>
+          <option value="">Select a service…</option>
+          <option>Durga Puja</option>
+          <option>Lakshmi Puja</option>
+          <option>Saraswati Puja</option>
+          <option>Kali Puja</option>
+          <option>Bengali Wedding</option>
+          <option>Annaprashana / Naming</option>
+          <option>Upanayana (Thread Ceremony)</option>
+          <option>Griha Pravesh</option>
+          <option>Shraddha / Last Rites</option>
+          <option>Satyanarayan Puja</option>
+          <option>Other (describe below)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Preferred Date</label>
+        <input type="date" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Your City & State</label>
+      <input type="text" placeholder="e.g. Atlanta, GA" />
+    </div>
+    <div class="form-group">
+      <label>Special Requests</label>
+      <textarea rows="3" placeholder="Any specific rituals, dietary needs, or questions…"></textarea>
+    </div>
+    <button class="submit-btn" onclick="alert('In production, this submits to your backend and triggers a Stripe Checkout session for the deposit.')">Request Booking & Pay Deposit</button>
+    <div class="payment-icons">
+      <span>💳 Stripe</span>
+      <span>•</span>
+      <span>Visa / Mastercard / Amex</span>
+      <span>•</span>
+      <span>Apple Pay / Google Pay</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Purohit<span class="dot">.</span>US</div>
+  <p>Authentic Bengali Hindu Priest Services — Nationwide</p>
+  <p style="margin-top: 1rem; font-size: 0.75rem;">
+    <a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a> · <a href="mailto:contact@purohit.us">contact@purohit.us</a>
+  </p>
+  <p style="margin-top: 1.5rem; font-size: 0.7rem; opacity: 0.5;">© 2026 Purohit.US — All rights reserved</p>
+</footer>
+
+</body>
+</html>
